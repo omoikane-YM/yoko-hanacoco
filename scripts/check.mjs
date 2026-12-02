@@ -20,6 +20,9 @@ for (const [value, label] of [
   [facts.product.priceSummary, "price"],
   [facts.shipping.leadTime, "shipping lead time"],
   [`抗酸化特殊溶液配合の${facts.product.sizeMm}mmセラミックス`, "product material and size"],
+  [facts.product.production.baseProcess, "production process"],
+  [facts.product.production.coating, "production coating"],
+  [facts.product.production.sizeNote, "production size note"],
   [facts.product.postMaterial, "post material"]
 ]) requireText(humanFacts, value, `SITE_FACTS ${label}`);
 
@@ -29,6 +32,9 @@ for (const [value, label] of [
   [new Intl.NumberFormat("ja-JP").format(facts.product.priceYen) + "円", "price"],
   [facts.shipping.leadTime, "shipping lead time"],
   [facts.product.material, "product material"],
+  [facts.product.production.baseProcess, "production process"],
+  [facts.product.production.coating, "production coating"],
+  [facts.product.production.sizeNote, "production size note"],
   [facts.product.postMaterial, "post material"],
   [facts.order.orderUrl.replaceAll("&", "&amp;"), "LINE order URL"],
   [facts.order.contactUrl.replaceAll("&", "&amp;"), "LINE contact URL"],
@@ -49,7 +55,7 @@ for (const file of pages) {
   }
 }
 
-for (const image of ["actual-products.png", "earring-post-no-text.png", "silicone-catch-no-text.png", "wearing-image.png"]) {
+for (const image of ["actual-products.png", "product-process.jpeg", "earring-post-no-text.png", "silicone-catch-no-text.png", "wearing-image.png"]) {
   const info = await stat(path.join(root, "dist/images", image));
   if (info.size === 0) throw new Error(`Empty image: ${image}`);
 }

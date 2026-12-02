@@ -27,6 +27,9 @@ const values = {
   "product.priceLegal": `${new Intl.NumberFormat("ja-JP").format(facts.product.priceYen)}円（税込・送料込み）`,
   "product.material": facts.product.material,
   "product.design": facts.product.design,
+  "product.production.baseProcess": facts.product.production.baseProcess,
+  "product.production.coating": facts.product.production.coating,
+  "product.production.sizeNote": facts.product.production.sizeNote,
   "product.sizeMm": facts.product.sizeMm,
   "product.postMaterial": facts.product.postMaterial,
   "product.catchMaterial": facts.product.catchMaterial,
@@ -57,7 +60,15 @@ async function renderFile(source, destination) {
   const template = await readFile(path.join(root, source), "utf8");
   const target = path.join(output, destination);
   await mkdir(path.dirname(target), { recursive: true });
-  await writeFile(target, render(template, source), "utf8");
+  let rendered = render(template, source);
+  if (source === "index.html") {
+    const processTemplate = await readFile(path.join(root, "src/partials/product-process.html"), "utf8");
+    const processSection = render(processTemplate, "src/partials/product-process.html");
+    rendered = rendered
+      .replace("</head>", '<link rel="stylesheet" href="./assets/process.css"></head>')
+      .replace('<section class="section shell parts-section">', `${processSection}\n<section class="section shell parts-section">`);
+  }
+  await writeFile(target, rendered, "utf8");
 }
 
 await rm(output, { recursive: true, force: true });

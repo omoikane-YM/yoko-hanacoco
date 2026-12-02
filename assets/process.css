@@ -1,0 +1,70 @@
+.process-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, .65fr);
+  align-items: center;
+  gap: 34px;
+}
+
+.process-image {
+  margin: 0;
+  padding: 9px;
+}
+
+.process-image img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.process-image figcaption {
+  color: var(--muted);
+  padding: 10px 10px 4px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.process-copy {
+  background: linear-gradient(145deg, #e6faf8, #fffefd);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.process-copy h3 {
+  margin: 0 0 14px;
+  color: var(--emerald-deep);
+  font: 600 23px/1.55 "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+
+.process-copy p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.process-copy p + p {
+  margin-top: 14px;
+}
+
+.process-copy .process-note {
+  color: var(--ink);
+  font-size: 12px;
+}
+
+@media (width <= 820px) {
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (width <= 520px) {
+  .process-image {
+    padding: 5px;
+  }
+
+  .process-image img {
+    border-radius: 13px;
+  }
+
+  .process-copy h3 {
+    font-size: 20px;
+  }
+}

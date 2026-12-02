@@ -45,3 +45,9 @@ Webサイト本体の変更履歴を簡潔に記録する。既存履歴は削�
 - 変更内容: GitHub Pagesの独自ドメインを `yoko-hanacoco.jp` に設定し、ビルド成果物へCNAME設定を含めるように変更
 - 対象ファイル: `CNAME`、`scripts/build.mjs`
 - 理由: お名前.comで取得・DNS設定済みの独自ドメインからサイトを公開するため
+
+## 2026-12-02
+
+- 変更内容: セラミックを台座へ取り付け、パール加工と特別なレジン液で仕上げる製作工程を、工程写真付きで紹介する製品詳細セクションを追加。手練りによるサイズの個体差と約5mmサイズである旨を併記
+- 対象ファイル: `src/data/site-facts.json`、`SITE_FACTS.md`、`src/partials/product-process.html`、`scripts/build.mjs`、`scripts/check.mjs`、`assets/process.css`、`images/product-process.jpeg`
+- 理由: ピアスが何からどのように作られているかを、質問される方に分かりやすく伝えるため
