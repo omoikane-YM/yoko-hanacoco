@@ -27,6 +27,14 @@ for (const [value, label] of [
 ]) requireText(humanFacts, value, `SITE_FACTS ${label}`);
 
 for (const [value, label] of [
+  [facts.necklace.name, "necklace name"],
+  [new Intl.NumberFormat("ja-JP").format(facts.necklace.priceYen) + "円", "necklace price"],
+  [facts.necklace.craft, "necklace craft"],
+  [facts.necklace.feature, "necklace feature"],
+  [facts.necklace.design, "necklace design"]
+]) requireText(humanFacts, value, `SITE_FACTS ${label}`);
+
+for (const [value, label] of [
   [facts.brand.footerText, "footer text"],
   [facts.hero.heading, "hero heading"],
   [new Intl.NumberFormat("ja-JP").format(facts.product.priceYen) + "円", "price"],
@@ -36,6 +44,11 @@ for (const [value, label] of [
   [facts.product.production.coating, "production coating"],
   [facts.product.production.sizeNote, "production size note"],
   [facts.product.postMaterial, "post material"],
+  [facts.necklace.name, "necklace name"],
+  [facts.necklace.description, "necklace description"],
+  [facts.necklace.craft, "necklace craft"],
+  [facts.necklace.feature, "necklace feature"],
+  [facts.necklace.design, "necklace design"],
   [facts.order.orderUrl.replaceAll("&", "&amp;"), "LINE order URL"],
   [facts.order.contactUrl.replaceAll("&", "&amp;"), "LINE contact URL"],
   [facts.order.officialAccountUrl, "LINE account URL"],
@@ -55,7 +68,7 @@ for (const file of pages) {
   }
 }
 
-for (const image of ["actual-products.png", "product-process.jpeg", "earring-post-no-text.png", "silicone-catch-no-text.png", "wearing-image.png"]) {
+for (const image of ["actual-products.png", "product-process.jpeg", "earring-post-no-text.png", "silicone-catch-no-text.png", "wearing-image.png", "necklace-wearing.png"]) {
   const info = await stat(path.join(root, "dist/images", image));
   if (info.size === 0) throw new Error(`Empty image: ${image}`);
 }
